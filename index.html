@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Caio — desenvolvimento de sites, sistemas e experiências digitais.">
+<title>CAIO.DEV — Digital Interface</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23f4f4f1' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%23f4f4f1'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--fg:#f4f4f1;--dim:#aaa;--line:#aaa;--mono:"VT323",ui-monospace,monospace;--display:"Press Start 2P",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#020304;color:var(--fg);min-height:100vh;font-family:var(--mono);font-size:18px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wallpaper-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;background:#020304}
+.sound-toggle{position:fixed;right:24px;bottom:24px;z-index:20;background:#050505e8;border:1px solid #eee;color:#fff;padding:11px 15px;font:15px var(--mono);letter-spacing:.08em;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}.sound-toggle:hover{background:#f4f4f1;color:#050505;transform:translateY(-2px)}
+.wallpaper-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.34) 62%,rgba(0,0,0,.46)),linear-gradient(0deg,rgba(0,0,0,.45),transparent 40%,rgba(0,0,0,.2))}
+.frame{position:relative;z-index:2;min-height:calc(100vh - 10px);margin:5px;border:3px solid #eee;clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px));overflow:hidden}
+.frame:before{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #fff8;z-index:8}
+.topline,.footerline{position:absolute;left:4%;right:4%;display:flex;justify-content:space-between;color:#bbb;font-size:13px;letter-spacing:.08em;text-transform:uppercase;z-index:4;gap:16px}
+.topline{top:13px}.footerline{bottom:15px}
+.layout{width:min(1120px,calc(100% - 9vw));min-height:calc(100vh - 18px);margin:auto;display:flex;align-items:center;padding:82px 0 70px}
+.left{position:relative;z-index:4;width:100%;animation:fadeIn .35s ease both}
+.brand{font:400 clamp(34px,5.6vw,92px)/1.05 var(--display);letter-spacing:-.02em;text-transform:uppercase;margin:0 0 4px;text-shadow:3px 0 #fff,-2px 2px #aaa;position:relative;display:inline-block}
+.brand:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#050505 4px 5px);mix-blend-mode:screen;opacity:.24;pointer-events:none}
+.subtitle{font-size:clamp(14px,1.5vw,21px);color:#ccc;letter-spacing:.04em;margin:14px 0 32px}
+.boot{color:#ddd;font-size:clamp(16px,1.5vw,21px);line-height:1.1;white-space:pre-line;margin:0 0 24px;text-shadow:0 0 10px #aaa3}
+.menu{width:min(540px,100%);display:grid;gap:8px}
+.menu button{height:68px;background:#030303d9;border:2px solid #eee;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);font:400 clamp(13px,1.55vw,19px)/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;position:relative;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.menu button:before{content:"";position:absolute;inset:5px;border:1px solid #fff3;pointer-events:none}
+.menu button:hover,.menu button.active{background:#f4f4f1;color:#050505;transform:translateX(4px)}
+.menu button:active{transform:translateX(1px)}
+.socials{margin-top:22px;color:#ddd;font-size:clamp(16px,1.5vw,21px);display:flex;gap:22px;flex-wrap:wrap}
+.socials a{border-bottom:2px solid #aaa;padding-bottom:3px;transition:color .18s ease,border-color .18s ease}
+.socials a:hover{color:white;border-color:white}
+.status{font-size:15px;color:#bbb;margin-top:25px;letter-spacing:.06em}.status b{color:#fff;font-weight:400}
+.panel{position:absolute;inset:0;padding:clamp(34px,6vw,86px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease,visibility .22s;z-index:3}
+.panel.active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.panel-head{font-size:15px;color:#ccc;letter-spacing:.1em;margin-bottom:18px}
+.panel h2{font:400 clamp(24px,3.6vw,50px)/1.2 var(--display);letter-spacing:-.01em;text-transform:uppercase;margin:0 0 24px;max-width:720px}
+.panel p{font:19px/1.3 var(--mono);color:#ddd;max-width:640px;margin:0 0 16px}
+.panel-list{display:grid;gap:12px;max-width:640px}
+.entry{border:1px solid #aaa;padding:17px 19px;background:#050505e8;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.entry:hover{background:#f4f4f1;color:#050505;transform:translateX(3px)}
+.entry small{display:block;color:#aaa;font-size:14px;margin-bottom:7px}
+.entry:hover small{color:#444}
+.entry strong{font:400 15px/1.4 var(--display);text-transform:uppercase;display:block}
+.entry p{margin:8px 0 0;font-size:18px;line-height:1.25;color:#cfcfcf}
+.entry:hover p{color:#222}
+.entry a{float:right;font-size:15px;text-decoration:underline;margin-top:8px}
+.back{margin-top:25px;border:1px solid #aaa;background:#050505cc;padding:12px 17px;align-self:flex-start;cursor:pointer;font:17px var(--mono);transition:background-color .18s ease,color .18s ease}
+.back:hover{background:#fff;color:#000}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:700px}
+.tile{display:block;padding:20px;border:1px solid #aaa;background:#050505e8;min-height:120px;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+.tile:hover{transform:translateY(-2px);background:#eee;color:#050505}
+.tile b{font:400 14px/1.45 var(--display);display:block;margin-bottom:10px;text-transform:uppercase}
+.tile span{font-size:16px;line-height:1.2;color:#bbb;display:block}
+.tile:hover span{color:#555}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes startReplay{0%{opacity:.35;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.left.start-replay{animation:startReplay .55s ease both}
+@media(max-width:980px){.layout{width:calc(100% - 9vw);padding:80px 0 70px}.brand{font-size:clamp(34px,10vw,70px)}.menu{max-width:540px}.menu button{height:62px}.panel{padding:8vw}}
+@media(max-width:560px){.panel{justify-content:flex-start;padding-top:68px;padding-bottom:72px}.frame{margin:3px;border-width:2px}.layout{width:calc(100% - 36px);padding:65px 0 70px}.topline{font-size:11px;left:5%;right:5%}.brand{font-size:clamp(30px,9.5vw,44px)}.subtitle{font-size:14px;margin-bottom:24px}.boot{font-size:16px}.menu button{height:56px;font-size:13px}.socials{gap:14px;font-size:16px}.footerline{font-size:11px;gap:10px}.panel{padding:28px}.panel h2{font-size:26px}.panel-grid{grid-template-columns:1fr}.entry strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<video class="wallpaper-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="wallpaper.mp4" type="video/mp4"></video>
+<audio id="siteMusic" src="music.mp3" loop preload="auto"></audio>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Ativar música">♫ SOM: OFF</button>
+<div class="wallpaper-shade" aria-hidden="true"></div>
+<div class="frame">
+  <div class="topline"><span>Serial I/O Control // CAIO.DEV</span><span>System Interface v.01</span></div>
+  <main class="layout">
+    <section class="left" id="home">
+      <h1 class="brand">CAIO.DEV</h1>
+      <div class="subtitle">DIGITAL EXPERIENCES // WEB SYSTEMS</div>
+      <div class="boot" id="bootText">SYSTEM V1 INITIALIZED
+DIAGNOSTICS... OK
+STANDBY — WAIT FOR INPUT</div>
+      <div class="menu" id="menu">
+        <button class="active" data-panel="about">Quem sou eu?</button>
+        <button data-panel="projects">Projetos</button>
+        <button data-panel="services">Serviços</button>
+        <button data-panel="about">Sobre</button>
+        <button data-panel="contact">Contato</button>
+      </div>
+      <div class="socials"><a href="https://github.com/caioz-dev" target="_blank" rel="noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/caio-vitor-dev/" target="_blank" rel="noreferrer">LINKEDIN</a></div>
+      <div class="status">[ <b>ONLINE</b> ] DISPONÍVEL PARA NOVOS PROJETOS · GOIÂNIA, BR</div>
+    </section>
+<section class="panel" data-effect="projects" id="projects">
+      <div class="panel-head">01 // SELECTED PROJECTS</div><h2>Construído<br>na prática.</h2>
+      <div class="panel-list">
+        <div class="entry"><small>WEB APP · GESTÃO</small><strong>PersonalPro</strong><a href="https://personal-trainer-app-ten.vercel.app/" target="_blank" rel="noreferrer">ABRIR ↗</a></div>
+        <div class="entry"><small>INTERACTIVE TOOL · JAVASCRIPT</small><strong>Final Stand Builder</strong><a href="https://github.com/caioz-dev" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+        <div class="entry"><small>PYTHON · POO</small><strong>Sabor Express</strong><a href="https://github.com/caioz-dev/Sabor-express" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+        <div class="entry"><small>JAVASCRIPT · CRUD</small><strong>AluGames</strong><a href="https://github.com/caioz-dev/alugames" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+      </div><button class="back" data-back>← VOLTAR AO MENU</button>
+    </section>
+    <section class="panel" data-effect="services" id="services">
+      <div class="panel-head">02 // CAPABILITIES</div><h2>Soluções<br>digitais.</h2>
+      <div class="panel-grid">
+        <div class="tile"><b>Sites & Landing Pages</b><span>Presença digital responsiva e marcante.</span></div>
+        <div class="tile"><b>Sistemas Web</b><span>Ferramentas para organizar processos.</span></div>
+        <div class="tile"><b>Interfaces</b><span>Experiências claras e fáceis de usar.</span></div>
+        <div class="tile"><b>Funcionalidades</b><span>CRUD, integrações e lógica sob medida.</span></div>
+      </div><button class="back" data-back>← VOLTAR AO MENU</button>
+    </section>
+    <section class="panel" data-effect="about" id="about">
+      <div class="panel-head">03 // OPERATOR PROFILE</div><h2>Prazer,<br>Caio_dev.</h2>
+      <p>Sou desenvolvedor web e ajudo pessoas e empresas a terem uma presença digital de verdade: rápida, bonita e feita para resolver problemas reais.</p>
+      <div class="panel-list">
+        <div class="entry"><strong>Atendimento direto</strong><p>Você fala comigo, sem intermediários.</p></div>
+        <div class="entry"><strong>Código próprio</strong><p>Organizado e fácil de manter.</p></div>
+        <div class="entry"><strong>Site pronto</strong><p>Publicado, testado e pronto para vender.</p></div>
+      </div>
+      <p><a href="https://github.com/caioz-dev" target="_blank" rel="noreferrer">VER PERFIL NO GITHUB ↗</a></p>
+      <button class="back" data-back>← VOLTAR AO MENU</button>
+    </section>
+    <section class="panel" data-effect="contact" id="contact">
+      <div class="panel-head">04 // ESTABLISH CONNECTION</div><h2>Vamos criar<br>algo novo?</h2>
+      <p>Tem uma ideia para um site, sistema ou solução digital? Me conte o que você precisa e vamos conversar sobre como tirar o projeto do papel.</p>
+      <div class="panel-grid">
+        <a class="tile" href="https://wa.me/5562996746895?text=Ol%C3%A1%2C%20Caio!%20Encontrei%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer"><b>WHATSAPP ↗</b><span>Fale comigo diretamente pelo WhatsApp.</span></a>
+        <a class="tile" href="https://github.com/caioz-dev" target="_blank" rel="noreferrer"><b>GITHUB ↗</b><span>Conheça meus projetos e códigos.</span></a>
+        <a class="tile" href="https://www.linkedin.com/in/caio-vitor-dev/" target="_blank" rel="noreferrer"><b>LINKEDIN ↗</b><span>Conecte-se comigo profissionalmente.</span></a>
+      </div>
+      <button class="back" data-back>← VOLTAR AO MENU</button>
+    </section>
+  </main>
+  
+  <div class="footerline"><span>© <span id="year"></span> CAIO.DEV // ALL SYSTEMS NOMINAL</span><span>DESIGNED TO BUILD THE FUTURE</span></div>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('[data-panel]')];
+const panels=[...document.querySelectorAll('.panel')];
+const home=document.querySelector('.left');
+const boot=document.getElementById('bootText');
+const messages={
+  home:'SYSTEM V1 INITIALIZED\nDIAGNOSTICS... OK\nSTANDBY — WAIT FOR INPUT',
+  projects:'PROJECT DATABASE OPENED\n4 RECORDS FOUND\nRENDERING SELECTED WORKS...',
+  services:'CAPABILITY MODULE LOADED\nSERVICE MATRIX ONLINE\nSELECT A SOLUTION...',
+  about:'OPERATOR PROFILE DECRYPTED\nIDENTITY: CAIO\nSTATUS: DEVELOPER IN PROGRESS',
+  contact:'COMMUNICATION CHANNEL READY\nWHATSAPP LINK ONLINE\nAWAITING YOUR MESSAGE'
+};
+let startTimer=null;
+function openPanel(name){
+  const isHome=name==='home';
+  home.style.display=isHome?'block':'none';
+  panels.forEach(p=>p.classList.toggle('active',p.id===name));
+  buttons.forEach(b=>b.classList.toggle('active',b.dataset.panel===name));
+  if(name!=='home') boot.textContent=messages[name]||messages.home;
+  if(startTimer){clearInterval(startTimer);startTimer=null;}
+}
+function startExperience(){
+  openPanel('home');
+  home.classList.remove('start-replay');
+  void home.offsetWidth;
+  home.classList.add('start-replay');
+  const lines=['BOOTING CAIO.DEV INTERFACE...','LOADING MODULES... OK','SYSTEM ONLINE — WELCOME'];
+  let line=0;
+  boot.textContent='';
+  startTimer=setInterval(()=>{
+    boot.textContent+=(line===0?'':'\n')+lines[line];
+    line++;
+    if(line>=lines.length){
+      clearInterval(startTimer);
+      startTimer=null;
+    }
+  },420);
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{
+  openPanel(b.dataset.panel);
+  if(b.dataset.panel==='about') enableMusic();
+}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>openPanel('home')));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const siteMusic=document.getElementById('siteMusic');
+const soundToggle=document.getElementById('soundToggle');
+function updateSoundButton(){
+  const playing=!siteMusic.paused;
+  soundToggle.textContent=playing?'♫ SOM: ON':'♫ SOM: OFF';
+  soundToggle.setAttribute('aria-label',playing?'Desativar música':'Ativar música');
+}
+function enableMusic(){
+  siteMusic.volume=.42;
+  siteMusic.play().then(updateSoundButton).catch(updateSoundButton);
+}
+soundToggle.addEventListener('click',()=>{
+  if(siteMusic.paused) enableMusic();
+  else {siteMusic.pause();updateSoundButton();}
+});
+siteMusic.addEventListener('play',updateSoundButton);
+siteMusic.addEventListener('pause',updateSoundButton);
+
+const bgVideo=document.querySelector('.wallpaper-video');
+if(bgVideo){
+  bgVideo.muted=true;
+  const startBackground=()=>bgVideo.play().catch(()=>{});
+  startBackground();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) bgVideo.pause();
+    else startBackground();
+  });
+}
+</script>
+</body>
+</html>
