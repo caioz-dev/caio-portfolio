@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050505">
 <meta name="description" content="Caio — desenvolvimento de sites, sistemas e experiências digitais.">
-<title>CAIO.DEV — Digital Interface</title>
+<title>CAIO_DEV — Digital Interface</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23f4f4f1' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%23f4f4f1'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,10 +75,10 @@ button{font:inherit;color:inherit}
 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Ativar música">♫ SOM: OFF</button>
 <div class="wallpaper-shade" aria-hidden="true"></div>
 <div class="frame">
-  <div class="topline"><span>Serial I/O Control // CAIO.DEV</span><span>System Interface v.01</span></div>
+  <div class="topline"><span>Serial I/O Control // CAIO_DEV</span><span>System Interface v.01</span></div>
   <main class="layout">
     <section class="left" id="home">
-      <h1 class="brand">CAIO.DEV</h1>
+      <h1 class="brand">CAIO_DEV</h1>
       <div class="subtitle">DIGITAL EXPERIENCES // WEB SYSTEMS</div>
       <div class="boot" id="bootText">SYSTEM V1 INITIALIZED
 DIAGNOSTICS... OK
@@ -96,8 +96,8 @@ STANDBY — WAIT FOR INPUT</div>
 <section class="panel" data-effect="projects" id="projects">
       <div class="panel-head">01 // SELECTED PROJECTS</div><h2>Construído<br>na prática.</h2>
       <div class="panel-list">
-        <div class="entry"><small>WEB APP · GESTÃO</small><strong>PersonalPro</strong><a href="https://personal-trainer-app-ten.vercel.app/" target="_blank" rel="noreferrer">ABRIR ↗</a></div>
-        <div class="entry"><small>INTERACTIVE TOOL · JAVASCRIPT</small><strong>Final Stand Builder</strong><a href="https://github.com/caioz-dev" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+        <div class="entry"><small>WEB APP · GESTÃO</small><strong>Personal Pro 10</strong><a href="https://personal-trainer-app-ten.vercel.app/" target="_blank" rel="noreferrer">ABRIR ↗</a></div>
+        <div class="entry"><small>INTERACTIVE TOOL · JAVASCRIPT</small><strong>Final Stand Builder</strong><a href="https://final-stand-remastered-builder-781y4l.freebuff.site" target="_blank" rel="noreferrer">ABRIR ↗</a></div>
         <div class="entry"><small>PYTHON · POO</small><strong>Sabor Express</strong><a href="https://github.com/caioz-dev/Sabor-express" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
         <div class="entry"><small>JAVASCRIPT · CRUD</small><strong>AluGames</strong><a href="https://github.com/caioz-dev/alugames" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
       </div><button class="back" data-back>← VOLTAR AO MENU</button>
@@ -134,7 +134,7 @@ STANDBY — WAIT FOR INPUT</div>
     </section>
   </main>
   
-  <div class="footerline"><span>© <span id="year"></span> CAIO.DEV // ALL SYSTEMS NOMINAL</span><span>DESIGNED TO BUILD THE FUTURE</span></div>
+  <div class="footerline"><span>© <span id="year"></span> CAIO_DEV // ALL SYSTEMS NOMINAL</span><span>DESIGNED TO BUILD THE FUTURE</span></div>
 </div>
 <script>
 const buttons=[...document.querySelectorAll('[data-panel]')];
@@ -162,7 +162,7 @@ function startExperience(){
   home.classList.remove('start-replay');
   void home.offsetWidth;
   home.classList.add('start-replay');
-  const lines=['BOOTING CAIO.DEV INTERFACE...','LOADING MODULES... OK','SYSTEM ONLINE — WELCOME'];
+  const lines=['BOOTING CAIO_DEV INTERFACE...','LOADING MODULES... OK','SYSTEM ONLINE — WELCOME'];
   let line=0;
   boot.textContent='';
   startTimer=setInterval(()=>{
@@ -176,9 +176,9 @@ function startExperience(){
 }
 buttons.forEach(b=>b.addEventListener('click',()=>{
   openPanel(b.dataset.panel);
-  if(b.dataset.panel==='about') enableMusic();
+  enableMusic();
 }));
-document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>openPanel('home')));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{openPanel('home');enableMusic();}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const siteMusic=document.getElementById('siteMusic');
