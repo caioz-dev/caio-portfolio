@@ -2,6 +2,10 @@
 
 Portfólio estático com interface monocromática inspirada em terminais sci-fi.
 
+## 🌐 Site (produção)
+
+[🚀 Acessar o site](https://caio-portfolio-7nwvp4.freebuff.site)
+
 ## Arquivos
 - `index.html` — interface, navegação e conteúdo.
 - `wallpaper.mp4` — vídeo original usado como plano de fundo, preservado sem alterações.
