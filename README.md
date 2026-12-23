@@ -1,6 +1,6 @@
 # CAIO.DEV — Portfólio
 
-Portfólio estático com interface monocromática inspirada em terminais sci-fi.
+Portfólio estático com interface monocromática inspirada em Ultrakill.
 
 ## 🌐 Site (produção)
 
