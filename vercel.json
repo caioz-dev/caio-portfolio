@@ -1,5 +1,4 @@
 {
-  "buildCommand": "curl -fsSL -o wallpaper.mp4 https://caio-portfolio-7nwvp4.freebuff.site/wallpaper.mp4 && curl -fsSL -o music.mp3 https://caio-portfolio-7nwvp4.freebuff.site/music.mp3",
   "outputDirectory": ".",
   "headers": [
     {
