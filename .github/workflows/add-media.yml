@@ -1,0 +1,32 @@
+name: Add portfolio media
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  add-media:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download media
+        run: |
+          set -euo pipefail
+          if [ ! -s wallpaper.mp4 ]; then curl -fsSL -o wallpaper.mp4 https://caio-portfolio-7nwvp4.freebuff.site/wallpaper.mp4; fi
+          if [ ! -s music.mp3 ]; then curl -fsSL -o music.mp3 https://caio-portfolio-7nwvp4.freebuff.site/music.mp3; fi
+          ls -l wallpaper.mp4 music.mp3
+      - name: Commit media
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f wallpaper.mp4 music.mp3
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore: add wallpaper.mp4 and music.mp3 to repo"
+          git push
